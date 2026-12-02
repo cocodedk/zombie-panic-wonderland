@@ -1,0 +1,10 @@
+{
+  "skillOverrides": {
+    "webmcp": "on",
+    "llms-txt": "on",
+    "project-skill-trim": "off"
+  },
+  "enabledPlugins": {
+    "graph@graph-loop": true
+  }
+}
