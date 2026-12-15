@@ -10,7 +10,7 @@ html, body {
 
 body.playing, body.playing * { cursor: none; }
 
-/* Layers, bottom to top: stage 0, band 1, HUD 2, crosshair 3, plain page 4. */
+/* Layers, bottom to top: stage 0, band 1, HUD 2, crosshair 3, plain page 4, about note 5 (a label that opens its text upward; hidden while playing). */
 #stage, #stage canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
 
 #plain {
@@ -25,6 +25,12 @@ body.playing, body.playing * { cursor: none; }
   background: #140e1f;
   z-index: 4;
 }
+
+#about { position: fixed; left: 50%; bottom: 0.7rem; transform: translateX(-50%); width: min(42rem, calc(100% - 2rem)); z-index: 5; }
+#about summary { width: max-content; margin: 0 auto; padding: 0.2rem 1rem; font-size: 0.85rem; opacity: 0.8; cursor: pointer; }
+#about div { position: absolute; bottom: 100%; width: 100%; box-sizing: border-box; max-height: 60vh; overflow: auto; padding: 0.2rem 1.2rem 0.6rem; line-height: 1.5; background: rgba(10, 6, 18, 0.92); user-select: text; color-scheme: dark; }
+#about a { color: #f0b25a; }
+body.playing #about { display: none; }
 
 #hud {
   position: fixed;

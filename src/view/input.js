@@ -67,15 +67,17 @@ export function bindInput(win, game, hud) {
   follow();
 
   win.addEventListener('mousemove', track);
+  // A press or the wheel on the about note (index.html) is for reading it, not for the game.
+  const onNote = (e) => e.target.closest?.('#about');
   win.addEventListener('mousedown', (e) => {
     track(e);
-    if (e.button === 0 && e.target.tagName !== 'BUTTON') game.pointerDown();
+    if (e.button === 0 && e.target.tagName !== 'BUTTON' && !onNote(e)) game.pointerDown();
   });
   win.addEventListener('mouseup', (e) => {
     if (e.button === 0) game.pointerUp();
   });
   win.addEventListener('wheel', (e) => {
-    if (e.deltaY) game.cycleWeapon(e.deltaY);
+    if (e.deltaY && !onNote(e)) game.cycleWeapon(e.deltaY);
   });
   win.addEventListener('contextmenu', (e) => e.preventDefault());
 
